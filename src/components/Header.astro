@@ -1,0 +1,32 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { url, REPO_URL, CONTRIBUTING_URL } from '../utils/site';
+
+const links = [
+  { href: url('/'), label: 'Статьи' },
+  { href: url('about'), label: 'О проекте' },
+  { href: CONTRIBUTING_URL, label: 'Контрибьютить' },
+];
+---
+<header class="border-b border-muted/20">
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
+    <a href={url('/')} class="font-mono text-lg font-bold text-accent">&lt;/techblog&gt;</a>
+
+    <div class="flex items-center gap-3">
+      <nav aria-label="Основная навигация" class="hidden items-center gap-5 md:flex">
+        {links.map((l) => <a href={l.href} class="text-muted hover:text-text">{l.label}</a>)}
+        <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary !px-3 !py-1.5 text-sm">⭐ Star на GitHub</a>
+      </nav>
+
+      <ThemeToggle />
+
+      <details class="relative md:hidden">
+        <summary class="cursor-pointer list-none rounded-lg border border-muted/30 px-3 py-1.5" aria-label="Меню">☰</summary>
+        <nav aria-label="Мобильная навигация" class="card absolute right-0 z-20 mt-2 flex w-56 flex-col gap-1 p-3 shadow-lg">
+          {links.map((l) => <a href={l.href} class="rounded px-2 py-2 hover:text-accent">{l.label}</a>)}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="rounded px-2 py-2 hover:text-accent">⭐ Star на GitHub</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, html.dark {
+    --color-bg: 13 17 23;
+    --color-card: 22 27 34;
+    --color-text: 230 237 243;
+    --color-muted: 139 148 158;
+    --color-accent: 88 166 255;
+    --color-code: 31 36 44;
+    color-scheme: dark;
+  }
+  html.light {
+    --color-bg: 255 255 255;
+    --color-card: 246 248 250;
+    --color-text: 31 35 40;
+    --color-muted: 101 109 118;
+    --color-accent: 9 105 218;
+    --color-code: 246 248 250;
+    color-scheme: light;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-sans text-text antialiased; }
+  h1, h2, h3, h4 { @apply font-heading; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-medium transition; }
+  .btn-primary { @apply btn bg-accent text-bg hover:opacity-90; }
+  .btn-secondary { @apply btn border border-muted/40 bg-card hover:border-accent; }
+  .card { @apply rounded-xl border border-muted/20 bg-card; }
+
+  .prose-md { @apply leading-7; overflow-wrap: anywhere; }
+  .prose-md h2 { @apply mb-4 mt-10 scroll-mt-6 text-2xl font-bold; }
+  .prose-md h3 { @apply mb-3 mt-8 scroll-mt-6 text-xl font-semibold; }
+  .prose-md h4 { @apply mb-2 mt-6 font-semibold; }
+  .prose-md p, .prose-md ul, .prose-md ol, .prose-md blockquote, .prose-md table, .prose-md pre { @apply my-4; }
+  .prose-md ul { @apply list-disc pl-6; }
+  .prose-md ol { @apply list-decimal pl-6; }
+  .prose-md a { @apply text-accent underline underline-offset-2; }
+  .prose-md img { @apply h-auto max-w-full rounded-lg; }
+  .prose-md blockquote { @apply border-l-4 border-accent pl-4 text-muted; }
+  .prose-md table { @apply block w-full overflow-x-auto border-collapse; }
+  .prose-md th, .prose-md td { @apply border border-muted/30 px-4 py-2 text-left; }
+  .prose-md th { @apply bg-card font-semibold; }
+  .prose-md :not(pre) > code { @apply rounded bg-code px-1.5 py-0.5 font-mono text-sm; }
+  .prose-md pre { @apply overflow-x-auto rounded-lg border border-muted/20 p-4 pt-12 text-sm; overflow-wrap: normal; }
+  .prose-md pre code { @apply font-mono; }
+
+  .code-wrap { @apply relative; }
+  .copy-btn { @apply absolute right-2 top-2 rounded border border-muted/40 bg-card px-2 py-1 text-xs text-muted hover:text-text; }
+}
+
+/* Shiki: две темы через CSS-переменные */
+.prose-md .astro-code { background-color: rgb(var(--color-code)) !important; }
+.astro-code, .astro-code span { color: var(--shiki-dark); }
+html.light .astro-code, html.light .astro-code span { color: var(--shiki-light); }

@@ -1,0 +1,117 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { url, asset, readingTime, formatDate } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => {
+    const shared = (other: CollectionEntry<'blog'>) =>
+      other.data.tags.filter((t) => post.data.tags.includes(t)).length;
+    const related = posts
+      .filter((p) => p.id !== post.id && shared(p) > 0)
+      .sort((a, b) => shared(b) - shared(a) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+      .slice(0, 3);
+    return { params: { slug: post.id }, props: { post, related } };
+  });
+}
+
+const { post, related } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, pubDate, author, cover } = post.data;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<BaseLayout title={`${title} — TechBlog`} description={description} image={cover} type="article">
+  <div id="progress" class="fixed left-0 top-0 z-30 h-1 w-full origin-left scale-x-0 bg-accent" aria-hidden="true"></div>
+
+  <nav aria-label="Хлебные крошки" class="mb-6 text-sm text-muted">
+    <ol class="flex flex-wrap gap-2">
+      <li><a href={url('/')} class="hover:text-accent">Статьи</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{title}</li>
+    </ol>
+  </nav>
+
+  <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-10">
+    <article id="article" class="min-w-0">
+      <header class="mb-8">
+        <h1 class="text-3xl font-bold sm:text-4xl">{title}</h1>
+        <p class="mt-3 text-muted">
+          {author} · <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)} мин чтения
+        </p>
+        {cover && <img src={asset(cover)} alt={`Обложка статьи «${title}»`} class="mt-6 w-full rounded-xl" />}
+      </header>
+
+      {toc.length > 0 && (
+        <details class="card mb-6 p-4 lg:hidden">
+          <summary class="cursor-pointer font-heading font-bold">Оглавление</summary>
+          <ul class="mt-3 space-y-2 text-sm">
+            {toc.map((h) => <li class={h.depth === 3 ? 'pl-4' : ''}><a href={`#${h.slug}`} class="text-muted hover:text-accent">{h.text}</a></li>)}
+          </ul>
+        </details>
+      )}
+
+      <div class="prose-md"><Content /></div>
+    </article>
+
+    {toc.length > 0 && (
+      <aside class="hidden lg:block">
+        <nav aria-label="Оглавление" class="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto text-sm">
+          <p class="mb-3 font-heading font-bold">Оглавление</p>
+          <ul class="space-y-2 border-l border-muted/30 pl-4">
+            {toc.map((h) => <li class={h.depth === 3 ? 'pl-3' : ''}><a href={`#${h.slug}`} class="text-muted hover:text-accent">{h.text}</a></li>)}
+          </ul>
+        </nav>
+      </aside>
+    )}
+  </div>
+
+  <section class="mt-16" aria-labelledby="related-title">
+    <h2 id="related-title" class="mb-6 text-2xl font-bold">Похожие статьи</h2>
+    {related.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-3">
+        {related.map((p) => <ArticleCard post={p} />)}
+      </div>
+    ) : (
+      <p class="text-muted">Пока похожих статей нет.</p>
+    )}
+  </section>
+</BaseLayout>
+
+<script>
+  const bar = document.getElementById('progress');
+  const article = document.getElementById('article');
+
+  const update = () => {
+    if (!bar || !article) return;
+    const { top, height } = article.getBoundingClientRect();
+    const distance = height - window.innerHeight;
+    const ratio = distance > 0 ? -top / distance : top + height <= window.innerHeight ? 1 : 0;
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  document.querySelectorAll('.prose-md pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.replaceWith(wrap);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-btn';
+    button.textContent = 'Копировать';
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')?.textContent ?? '');
+        button.textContent = 'Скопировано';
+      } catch {
+        button.textContent = 'Ошибка';
+      }
+      setTimeout(() => (button.textContent = 'Копировать'), 2000);
+    });
+    wrap.append(pre, button);
+  });
+</script>

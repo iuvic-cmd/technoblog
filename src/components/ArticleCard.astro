@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url, asset, readingTime, formatDate } from '../utils/site';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, pubDate, author, tags, cover } = post.data;
+---
+<article class="card group relative flex h-full flex-col overflow-hidden transition hover:border-accent focus-within:border-accent">
+  {cover ? (
+    <img src={asset(cover)} alt={`Обложка статьи «${title}»`} loading="lazy" class="aspect-[16/9] w-full object-cover" />
+  ) : (
+    <div class="aspect-[16/9] w-full bg-gradient-to-br from-accent/40 via-accent/10 to-card" aria-hidden="true"></div>
+  )}
+  <div class="flex flex-1 flex-col gap-3 p-5">
+    <ul class="flex flex-wrap gap-2 font-mono text-xs text-accent" aria-label="Теги">
+      {tags.map((tag) => <li>#{tag}</li>)}
+    </ul>
+    <h3 class="text-xl font-bold group-hover:text-accent">
+      <a href={url(`blog/${post.id}`)} class="after:absolute after:inset-0">{title}</a>
+    </h3>
+    <p class="mt-auto text-sm text-muted">
+      {author} · <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)} мин
+    </p>
+  </div>
+</article>

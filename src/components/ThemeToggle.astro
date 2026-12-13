@@ -1,0 +1,23 @@
+<button
+  type="button"
+  data-theme-toggle
+  class="rounded-lg border border-muted/30 px-3 py-1.5 hover:border-accent"
+  aria-label="Переключить тему"
+  title="Переключить тему"
+>
+  <span aria-hidden="true">◐</span>
+</button>
+
+<script>
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.classList.contains('dark') ? 'light' : 'dark';
+      root.classList.remove('dark', 'light');
+      root.classList.add(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+    });
+  });
+</script>

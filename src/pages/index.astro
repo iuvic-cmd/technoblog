@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { ISSUE_URL } from '../utils/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const steps = [
+  { title: 'Сделайте форк', text: 'Скопируйте репозиторий в свой аккаунт GitHub.' },
+  { title: 'Добавьте .md', text: 'Напишите статью и положите её в src/content/blog/.' },
+  { title: 'Отправьте PR', text: 'После ревью и слияния статья появится на сайте.' },
+];
+---
+<BaseLayout title="TechBlog — открытый блог о технологиях" description="Открытый блог о технологиях. Пишем вместе: каждая статья — pull request.">
+  <section class="py-12 text-center sm:py-20">
+    <h1 class="text-4xl font-bold sm:text-5xl">Открытый блог о технологиях</h1>
+    <p class="mt-4 text-lg text-muted">Пишем вместе. Каждая статья — pull request</p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="#articles" class="btn-primary">Читать статьи</a>
+      <a href={ISSUE_URL} class="btn-secondary">Предложить статью</a>
+    </div>
+  </section>
+
+  <section id="articles" class="scroll-mt-6" aria-labelledby="articles-title">
+    <h2 id="articles-title" class="mb-6 text-2xl font-bold">Статьи</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {posts.map((post) => <ArticleCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="mt-16" aria-labelledby="how-title">
+    <h2 id="how-title" class="mb-6 text-2xl font-bold">Как это работает</h2>
+    <ol class="grid gap-4 md:grid-cols-3">
+      {steps.map((step, i) => (
+        <li class="card p-5">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-mono font-bold text-bg" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-4 text-lg font-bold">{step.title}</h3>
+          <p class="mt-2 text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="card mt-16 p-6 text-center sm:p-10" aria-labelledby="sub-title">
+    <h2 id="sub-title" class="text-2xl font-bold">Подписка на новые статьи</h2>
+    <p class="mt-2 text-muted">Скоро: пока это демонстрационная форма, письма не отправляются.</p>
+    <form data-subscribe class="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
+      <label for="email" class="sr-only">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email"
+        class="min-w-0 flex-1 rounded-lg border border-muted/50 bg-bg px-4 py-2.5 placeholder:text-muted" />
+      <button type="submit" class="btn-primary">Подписаться</button>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-subscribe]')?.addEventListener('submit', (e) => e.preventDefault());
+</script>

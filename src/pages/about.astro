@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REPO_URL, GITHUB_USER, REPO } from '../utils/site';
+---
+<BaseLayout title="О проекте — TechBlog" description="Что такое TechBlog, как участвовать и кто уже помогает.">
+  <div class="prose-md mx-auto max-w-2xl">
+    <h1 class="text-4xl font-bold">О проекте</h1>
+    <p>TechBlog — открытый блог о технологиях, который пишет сообщество. Статьи лежат в репозитории в формате Markdown, а каждая публикация проходит через pull request.</p>
+    <p>Код и тексты открыты: <a href={REPO_URL}>репозиторий на GitHub</a>.</p>
+    <h2>Лицензия</h2>
+    <p>Проект распространяется по <a href={`${REPO_URL}/blob/main/LICENSE`}>лицензии MIT</a>.</p>
+    <h2>Контрибьюторы</h2>
+    <a href={`${REPO_URL}/graphs/contributors`}>
+      <img src={`https://contrib.rocks/image?repo=${GITHUB_USER}/${REPO}`} alt="Аватары контрибьюторов проекта" loading="lazy" />
+    </a>
+  </div>
+</BaseLayout>
