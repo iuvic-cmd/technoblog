@@ -1,0 +1,59 @@
+---
+import { Code } from 'astro:components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ISSUE_URL, REPO_URL, SITE_NAME, url } from '../utils/site';
+
+const steps = [
+  { title: 'Сделайте форк репозитория', text: 'Нажмите Fork на странице репозитория, чтобы получить свою копию проекта.' },
+  { title: 'Создайте файл .md', text: 'Положите новый файл в папку src/content/blog/. Имя — латиницей, например my-topic.md.' },
+  { title: 'Напишите статью в Markdown', text: 'В начале файла добавьте title, description, pubDate, author и tags — пример ниже.' },
+  { title: 'Отправьте Pull Request', text: 'После проверки и слияния статья автоматически появится на сайте.' },
+];
+
+const frontmatter = `---
+title: "Название статьи"
+description: "Одно-два предложения о том, что внутри."
+pubDate: 2026-12-13
+author: "ваш-ник-на-github"
+tags: ["javascript", "новичкам"]
+---
+
+Здесь начинается текст статьи.
+
+## Первый раздел
+
+Пишите обычным Markdown.`;
+---
+<BaseLayout title={`Как стать автором — ${SITE_NAME}`} description="Пошаговая инструкция: как предложить свою статью в TechnoBlog через Pull Request.">
+  <div class="mx-auto max-w-2xl">
+    <h1 class="text-4xl font-bold">Как стать автором</h1>
+    <p class="mt-4 text-lg text-muted">Четыре шага от идеи до опубликованной статьи.</p>
+
+    <ol class="mt-8 space-y-4">
+      {steps.map((step, i) => (
+        <li class="card flex gap-4 p-4 sm:p-5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-mono font-bold text-bg" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h2 class="font-heading text-lg font-bold">{step.title}</h2>
+            <p class="mt-1 text-muted">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="mb-3 mt-12 text-2xl font-bold">Пример frontmatter</h2>
+    <p class="text-muted">Так должно выглядеть начало вашего файла:</p>
+    <div class="prose-md">
+      <Code code={frontmatter} lang="md" themes={{ light: 'github-light-high-contrast', dark: 'github-dark-default' }} defaultColor={false} wrap />
+    </div>
+
+    <p class="mt-6 text-muted">
+      Подробнее — в статье <a class="text-accent underline underline-offset-2" href={url('blog/how-to-write')}>«Как написать первую статью»</a>
+      и в <a class="text-accent underline underline-offset-2" href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>правилах участия</a>.
+    </p>
+
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href={ISSUE_URL} target="_blank" rel="noopener noreferrer" class="btn-primary h-12 w-full sm:w-auto">Открыть GitHub</a>
+    </div>
+  </div>
+</BaseLayout>

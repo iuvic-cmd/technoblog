@@ -1,17 +1,64 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { REPO_URL, GITHUB_USER, REPO } from '../utils/site';
+import { REPO_URL, GITHUB_USER, REPO, SITE_NAME } from '../utils/site';
+
+const tech = [
+  {
+    name: 'Astro',
+    text: 'Собирает сайт из страниц и Markdown',
+    icon: '<path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/>',
+  },
+  {
+    name: 'Markdown',
+    text: 'Статьи — это простые текстовые файлы',
+    icon: '<path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2.500 9h1.800v-3.600L8.600 13l1.300-1.600V15h1.800V9h-1.800l-1.300 1.700L7.300 9H5.500v6Zm9.800 0 2.700-3h-1.800V9h-1.800v3h-1.800l2.700 3Z"/>',
+  },
+  {
+    name: 'Tailwind CSS',
+    text: 'Отвечает за оформление и адаптивность',
+    icon: '<path d="M12 6c-2.700 0-4.400 1.300-5 4 1-1.300 2.200-1.800 3.500-1.500.8.200 1.300.700 1.900 1.300 1 1 2.100 2.200 4.600 2.200 2.700 0 4.400-1.300 5-4-1 1.300-2.200 1.800-3.500 1.500-.8-.2-1.300-.7-1.900-1.300C15.600 7.200 14.500 6 12 6ZM7 12c-2.700 0-4.400 1.300-5 4 1-1.300 2.200-1.800 3.500-1.500.8.200 1.300.7 1.900 1.300C8.400 17 9.500 18.200 12 18.200c2.700 0 4.400-1.300 5-4-1 1.300-2.200 1.800-3.500 1.500-.8-.2-1.300-.7-1.900-1.300C10.600 13.200 9.500 12 7 12Z"/>',
+  },
+  {
+    name: 'GitHub Actions',
+    text: 'Автоматически собирает и публикует сайт',
+    icon: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 5.500 7 4.500-7 4.500v-9Z"/>',
+  },
+];
 ---
-<BaseLayout title="О проекте — TechBlog" description="Что такое TechBlog, как участвовать и кто уже помогает.">
-  <div class="prose-md mx-auto max-w-2xl">
+<BaseLayout title={`О проекте — ${SITE_NAME}`} description="Что такое TechnoBlog, на чём он построен и как стать автором.">
+  <div class="mx-auto max-w-2xl">
     <h1 class="text-4xl font-bold">О проекте</h1>
-    <p>TechBlog — открытый блог о технологиях, который пишет сообщество. Статьи лежат в репозитории в формате Markdown, а каждая публикация проходит через pull request.</p>
-    <p>Код и тексты открыты: <a href={REPO_URL}>репозиторий на GitHub</a>.</p>
-    <h2>Лицензия</h2>
-    <p>Проект распространяется по <a href={`${REPO_URL}/blob/main/LICENSE`}>лицензии MIT</a>.</p>
-    <h2>Контрибьюторы</h2>
+    <p class="mt-6 text-lg leading-8">
+      TechnoBlog — это открытый блог о технологиях, где статьи пишет сообщество. Мы верим, что лучшие материалы
+      рождаются в обсуждении. Каждый может предложить свою статью через Pull Request. Сайт собирается автоматически
+      с помощью Astro и хостится бесплатно на GitHub Pages.
+    </p>
+
+    <h2 class="mb-4 mt-12 text-2xl font-bold">Технологии</h2>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {tech.map((t) => (
+        <li class="card flex items-start gap-4 p-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-bg text-accent">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={t.icon} />
+          </span>
+          <span>
+            <span class="block font-heading font-bold">{t.name}</span>
+            <span class="mt-1 block text-sm text-muted">{t.text}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10">
+      <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="btn-primary h-12 w-full sm:w-auto">Перейти в репозиторий</a>
+    </div>
+
+    <h2 class="mb-3 mt-12 text-2xl font-bold">Лицензия</h2>
+    <p>Проект распространяется по <a class="text-accent underline underline-offset-2" href={`${REPO_URL}/blob/main/LICENSE`}>лицензии MIT</a>.</p>
+
+    <h2 class="mb-3 mt-12 text-2xl font-bold">Контрибьюторы</h2>
     <a href={`${REPO_URL}/graphs/contributors`}>
-      <img src={`https://contrib.rocks/image?repo=${GITHUB_USER}/${REPO}`} alt="Аватары контрибьюторов проекта" loading="lazy" />
+      <img src={`https://contrib.rocks/image?repo=${GITHUB_USER}/${REPO}`} alt="Аватары контрибьюторов проекта" loading="lazy" class="h-auto max-w-full" />
     </a>
   </div>
 </BaseLayout>

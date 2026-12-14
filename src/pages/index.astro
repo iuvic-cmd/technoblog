@@ -2,10 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { ISSUE_URL } from '../utils/site';
+import { ISSUE_URL, dateValue } from '../utils/site';
 
 const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  (a, b) => dateValue(b.data.pubDate) - dateValue(a.data.pubDate),
 );
 
 const steps = [
@@ -14,13 +14,13 @@ const steps = [
   { title: 'Отправьте PR', text: 'После ревью и слияния статья появится на сайте.' },
 ];
 ---
-<BaseLayout title="TechBlog — открытый блог о технологиях" description="Открытый блог о технологиях. Пишем вместе: каждая статья — pull request.">
+<BaseLayout title="TechnoBlog — открытый блог о технологиях" description="Открытый блог о технологиях. Пишем вместе: каждая статья — pull request.">
   <section class="py-12 text-center sm:py-20">
     <h1 class="text-4xl font-bold sm:text-5xl">Открытый блог о технологиях</h1>
     <p class="mt-4 text-lg text-muted">Пишем вместе. Каждая статья — pull request</p>
-    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-      <a href="#articles" class="btn-primary">Читать статьи</a>
-      <a href={ISSUE_URL} class="btn-secondary">Предложить статью</a>
+    <div class="mx-auto mt-8 flex max-w-sm flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
+      <a href="#articles" class="btn-primary h-12 w-full sm:h-auto sm:w-auto">Читать статьи</a>
+      <a href={ISSUE_URL} class="btn-secondary h-12 w-full sm:h-auto sm:w-auto">Предложить статью</a>
     </div>
   </section>
 
