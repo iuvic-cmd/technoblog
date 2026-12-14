@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { url, asset, readingTime, formatDate, dateValue, SITE_NAME } from '../../utils/site';
+import { url, asset, readingTime, formatDate, dateValue, githubHandle, SITE_NAME } from '../../utils/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -19,7 +19,9 @@ export async function getStaticPaths() {
 
 const { post, related } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, pubDate, author, cover } = post.data;
+const { title, description, pubDate, author } = post.data;
+const cover = post.data.image ?? post.data.cover;
+const handle = githubHandle(author);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 <BaseLayout title={`${title} — ${SITE_NAME}`} description={description} image={cover} type="article">
@@ -27,7 +29,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
   <nav aria-label="Хлебные крошки" class="mb-6 text-sm text-muted">
     <ol class="flex flex-wrap gap-2">
-      <li><a href={url('/')} class="hover:text-accent">Статьи</a></li>
+      <li><a href={url('/')} class="text-text/80 hover:text-accent">Статьи</a></li>
       <li aria-hidden="true">/</li>
       <li aria-current="page">{title}</li>
     </ol>
@@ -53,6 +55,23 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       )}
 
       <div class="prose-md"><Content /></div>
+
+      <!-- Блок «Об авторе» -->
+      <aside class="card mt-12 flex items-center gap-4 p-5" aria-labelledby="author-title">
+        <div class="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent/20 font-heading text-2xl font-bold text-accent">
+          <span aria-hidden="true">{author.charAt(0).toUpperCase()}</span>
+          {handle && (
+            <img src={`https://github.com/${handle}.png?size=128`} alt="" width="64" height="64" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.remove()" />
+          )}
+        </div>
+        <div class="min-w-0">
+          <p class="text-sm text-text/70">Об авторе</p>
+          <p id="author-title" class="truncate font-heading text-lg font-bold">{author}</p>
+          {handle && (
+            <a href={`https://github.com/${handle}`} target="_blank" rel="noopener noreferrer" class="text-sm text-accent hover:underline">Профиль на GitHub →</a>
+          )}
+        </div>
+      </aside>
     </article>
 
     {toc.length > 0 && (
