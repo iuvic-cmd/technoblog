@@ -41,8 +41,10 @@
   .prose-md h3 { @apply mb-3 mt-8 scroll-mt-6 text-xl font-semibold; }
   .prose-md h4 { @apply mb-2 mt-6 font-semibold; }
   .prose-md p, .prose-md ul, .prose-md ol, .prose-md blockquote, .prose-md table, .prose-md pre { @apply my-4; }
-  .prose-md ul { @apply list-disc pl-6; }
+  .prose-md ul { @apply pl-6; list-style-type: square; }
   .prose-md ol { @apply list-decimal pl-6; }
+  .prose-md ul > li::marker, .prose-md ol > li::marker { @apply text-accent; }
+  .prose-md li { @apply my-1; }
   .prose-md a { @apply text-accent underline underline-offset-2; }
   .prose-md img { @apply h-auto max-w-full rounded-lg; }
   .prose-md blockquote { @apply border-l-4 border-accent pl-4 text-muted; }
