@@ -31,8 +31,8 @@
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-medium transition; }
-  .btn-primary { @apply btn bg-accent text-bg hover:opacity-90; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-medium transition duration-200; }
+  .btn-primary { @apply btn bg-accent text-bg hover:opacity-90 active:scale-[0.98]; }
   .btn-secondary { @apply btn border border-muted/40 bg-card hover:border-accent; }
   .card { @apply rounded-xl border border-muted/20 bg-card; }
 
