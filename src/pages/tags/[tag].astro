@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { url, dateValue, SITE_NAME } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((p) => p.data.tags.includes(tag))
+        .sort((a, b) => dateValue(b.data.pubDate) - dateValue(a.data.pubDate)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+<BaseLayout title={`#${tag} — ${SITE_NAME}`} description={`Статьи с тегом «${tag}»`}>
+  <nav aria-label="Хлебные крошки" class="mb-6 text-sm">
+    <a href={url('/')} class="text-text/80 hover:text-accent">← Все статьи</a>
+  </nav>
+  <h1 class="mb-6 text-3xl font-bold">#{tag}</h1>
+  <div class="grid gap-6 md:grid-cols-2">
+    {posts.map((post) => <ArticleCard post={post} />)}
+  </div>
+</BaseLayout>
