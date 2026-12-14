@@ -1,27 +1,25 @@
 ---
 import { REPO_URL, url } from '../utils/site';
 
-// Полный адрес ленты нужен читалкам: относительная ссылка им не подойдёт
+// Читалкам нужен полный адрес ленты, а не относительная ссылка
 const feedUrl = new URL(url('rss.xml'), Astro.site).href;
-const feedlyUrl = `https://feedly.com/i/subscription/feed/${encodeURIComponent(feedUrl)}`;
 ---
 <section class="card mt-16 p-6 text-center sm:p-10" aria-labelledby="sub-title">
   <h2 id="sub-title" class="text-2xl font-bold">Следите за новыми статьями</h2>
   <p class="mt-2 text-text/80">Подписаться можно без почты: через RSS-читалку или на GitHub.</p>
 
   <div class="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-    <a href={feedlyUrl} target="_blank" rel="noopener noreferrer" class="btn-primary h-12 w-full sm:h-auto sm:w-auto">
-      Читать в Feedly
-    </a>
-    <button type="button" data-copy-feed={feedUrl} class="btn-secondary h-12 w-full sm:h-auto sm:w-auto" aria-live="polite">
+    <button type="button" data-copy-feed={feedUrl} class="btn-primary h-12 w-full sm:h-auto sm:w-auto" aria-live="polite">
       Скопировать адрес RSS
     </button>
+    <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary h-12 w-full sm:h-auto sm:w-auto">
+      ⭐ Следить на GitHub
+    </a>
   </div>
 
   <p class="mt-4 text-sm text-text/70">
-    RSS — это лента новостей: нажмите «Читать в Feedly» или вставьте скопированный адрес в любое приложение-читалку.
-    Можно также <a href={REPO_URL} target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-2">следить на GitHub</a>
-    или <a href={feedUrl} class="text-accent underline underline-offset-2">открыть ленту</a>.
+    RSS — это лента новостей. Скопируйте адрес и вставьте его в приложение-читалку (например, в Feedly нажмите «+» и вставьте адрес).
+    Новые статьи будут появляться там сами. Или <a href={feedUrl} class="text-accent underline underline-offset-2">откройте ленту</a>.
   </p>
 </section>
 
