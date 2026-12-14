@@ -9,11 +9,13 @@ interface Props {
 const { post } = Astro.props;
 const { title, pubDate, author, tags, cover } = post.data;
 ---
-<article class="card group relative flex h-full flex-col overflow-hidden transition hover:border-accent focus-within:border-accent">
+<article class="card group relative flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-accent/10 focus-within:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0">
   {cover ? (
     <img src={asset(cover)} alt={`Обложка статьи «${title}»`} loading="lazy" class="aspect-[16/9] w-full object-cover" />
   ) : (
-    <div class="aspect-[16/9] w-full bg-gradient-to-br from-accent/40 via-accent/10 to-card" aria-hidden="true"></div>
+    <div class="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-[#161B22] to-[#0D1117]" aria-hidden="true">
+      <span class="font-mono text-4xl font-bold text-accent/80 transition group-hover:text-accent">&lt;/&gt;</span>
+    </div>
   )}
   <div class="flex flex-1 flex-col gap-3 p-5">
     <ul class="flex flex-wrap gap-2 font-mono text-xs text-accent" aria-label="Теги">
@@ -23,7 +25,7 @@ const { title, pubDate, author, tags, cover } = post.data;
       <a href={url(`blog/${post.id}`)} class="after:absolute after:inset-0">{title}</a>
     </h3>
     <p class="mt-auto text-sm text-muted">
-      {author} · <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)} мин
+      {author} · {pubDate ? <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> : <span>Без даты</span>} · {readingTime(post.body)} мин
     </p>
   </div>
 </article>
