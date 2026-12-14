@@ -4,6 +4,7 @@ description: "Astro, GitHub Pages и Codespaces: путь от архива до
 pubDate: 2026-12-13
 author: "iuvic-cmd"
 tags: ["open-source", "сообщество", "github"]
+image: "images/blog-from-phone.webp"
 ---
 
 Компьютер для запуска сайта не понадобился: хватило телефона, браузера и аккаунта на GitHub.
