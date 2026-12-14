@@ -1,0 +1,20 @@
+<section class="card mt-16 p-6 text-center sm:p-10" aria-labelledby="sub-title">
+  <h2 id="sub-title" class="text-2xl font-bold">Подписка на новые статьи</h2>
+  <p class="mt-2 text-text/80">Подпишитесь, чтобы первыми узнавать о новых статьях</p>
+  <form data-subscribe class="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
+    <label for="email" class="sr-only">Email</label>
+    <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email"
+      class="min-w-0 flex-1 rounded-lg border border-muted/50 bg-bg px-4 py-2.5 placeholder:text-muted" />
+    <button type="submit" class="btn-primary">Подписаться</button>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-subscribe]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Бэкенда пока нет: просто благодарим и очищаем поле
+    alert('Спасибо за подписку! Мы сообщим вам о запуске рассылки.');
+    form.reset();
+  });
+</script>
