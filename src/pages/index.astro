@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { ISSUE_URL, dateValue } from '../utils/site';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { ISSUE_URL, BLOG_DIR_URL, dateValue } from '../utils/site';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => dateValue(b.data.pubDate) - dateValue(a.data.pubDate),
@@ -10,7 +11,7 @@ const posts = (await getCollection('blog')).sort(
 
 const steps = [
   { title: 'Сделайте форк', text: 'Скопируйте репозиторий в свой аккаунт GitHub.' },
-  { title: 'Добавьте .md', text: 'Напишите статью и положите её в src/content/blog/.' },
+  { title: 'Добавьте .md', text: `Напишите статью и положите её в <a href="${BLOG_DIR_URL}" target="_blank" rel="noopener noreferrer" class="font-mono text-accent underline underline-offset-2">src/content/blog/</a>.` },
   { title: 'Отправьте PR', text: 'После ревью и слияния статья появится на сайте.' },
 ];
 ---
@@ -32,30 +33,22 @@ const steps = [
   </section>
 
   <section class="mt-16" aria-labelledby="how-title">
-    <h2 id="how-title" class="mb-6 text-2xl font-bold">Как это работает</h2>
-    <ol class="grid gap-4 md:grid-cols-3">
+    <h2 id="how-title" class="mb-8 text-2xl font-bold">Как это работает</h2>
+    <ol class="relative space-y-8">
       {steps.map((step, i) => (
-        <li class="card p-5">
-          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-mono font-bold text-bg" aria-hidden="true">{i + 1}</span>
-          <h3 class="mt-4 text-lg font-bold">{step.title}</h3>
-          <p class="mt-2 text-muted">{step.text}</p>
+        <li class="relative flex gap-4 sm:gap-5">
+          {/* Вертикальная линия соединяет кружок с кружком следующего шага */}
+          {i < steps.length - 1 && <span class="absolute -bottom-8 left-5 top-10 w-0.5 -translate-x-1/2 bg-accent/40" aria-hidden="true"></span>}
+          <span class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent font-mono font-bold text-bg" aria-hidden="true">{i + 1}</span>
+          <div class="card flex-1 p-4">
+            <h3 class="text-lg font-bold">{step.title}</h3>
+            <p class="mt-1 text-text/80" set:html={step.text}></p>
+          </div>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="card mt-16 p-6 text-center sm:p-10" aria-labelledby="sub-title">
-    <h2 id="sub-title" class="text-2xl font-bold">Подписка на новые статьи</h2>
-    <p class="mt-2 text-muted">Скоро: пока это демонстрационная форма, письма не отправляются.</p>
-    <form data-subscribe class="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
-      <label for="email" class="sr-only">Email</label>
-      <input id="email" type="email" placeholder="you@example.com" autocomplete="email"
-        class="min-w-0 flex-1 rounded-lg border border-muted/50 bg-bg px-4 py-2.5 placeholder:text-muted" />
-      <button type="submit" class="btn-primary">Подписаться</button>
-    </form>
-  </section>
+  <SubscribeForm />
 </BaseLayout>
 
-<script>
-  document.querySelector('[data-subscribe]')?.addEventListener('submit', (e) => e.preventDefault());
-</script>
