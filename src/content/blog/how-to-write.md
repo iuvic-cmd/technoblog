@@ -4,7 +4,7 @@ description: "Пошаговая инструкция для новичков: �
 pubDate: 2026-12-13
 author: "iuvic-cmd"
 tags: ["новичкам", "markdown", "open-source"]
-image: "images/how-to-write.webp"
+image: "images/how-to-write.jpg"
 ---
 
 Чтобы написать статью для TechnoBlog, не нужно быть опытным разработчиком. Достаточно аккаунта на GitHub и желания поделиться знаниями. Эта инструкция проведёт вас по всем шагам.
