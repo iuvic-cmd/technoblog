@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { url, asset, readingTime, formatDate } from '../../utils/site';
+import { url, asset, readingTime, formatDate, dateValue, SITE_NAME } from '../../utils/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
       other.data.tags.filter((t) => post.data.tags.includes(t)).length;
     const related = posts
       .filter((p) => p.id !== post.id && shared(p) > 0)
-      .sort((a, b) => shared(b) - shared(a) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+      .sort((a, b) => shared(b) - shared(a) || dateValue(b.data.pubDate) - dateValue(a.data.pubDate))
       .slice(0, 3);
     return { params: { slug: post.id }, props: { post, related } };
   });
@@ -22,7 +22,7 @@ const { Content, headings } = await render(post);
 const { title, description, pubDate, author, cover } = post.data;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<BaseLayout title={`${title} — TechBlog`} description={description} image={cover} type="article">
+<BaseLayout title={`${title} — ${SITE_NAME}`} description={description} image={cover} type="article">
   <div id="progress" class="fixed left-0 top-0 z-30 h-1 w-full origin-left scale-x-0 bg-accent" aria-hidden="true"></div>
 
   <nav aria-label="Хлебные крошки" class="mb-6 text-sm text-muted">
@@ -38,16 +38,16 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       <header class="mb-8">
         <h1 class="text-3xl font-bold sm:text-4xl">{title}</h1>
         <p class="mt-3 text-muted">
-          {author} · <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> · {readingTime(post.body)} мин чтения
+          {author} · {pubDate ? <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time> : <span>Без даты</span>} · {readingTime(post.body)} мин чтения
         </p>
         {cover && <img src={asset(cover)} alt={`Обложка статьи «${title}»`} class="mt-6 w-full rounded-xl" />}
       </header>
 
       {toc.length > 0 && (
-        <details class="card mb-6 p-4 lg:hidden">
+        <details class="card mb-6 p-4 lg:hidden" data-toc>
           <summary class="cursor-pointer font-heading font-bold">Оглавление</summary>
-          <ul class="mt-3 space-y-2 text-sm">
-            {toc.map((h) => <li class={h.depth === 3 ? 'pl-4' : ''}><a href={`#${h.slug}`} class="text-muted hover:text-accent">{h.text}</a></li>)}
+          <ul class="mt-3 space-y-1 text-sm">
+            {toc.map((h) => <li class={h.depth === 3 ? 'pl-4' : ''}><a href={`#${h.slug}`} class="block py-1.5 text-muted hover:text-accent">{h.text}</a></li>)}
           </ul>
         </details>
       )}
@@ -80,6 +80,20 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 </BaseLayout>
 
 <script>
+  // Мобильное оглавление: плавный скролл к заголовку и сворачивание списка
+  const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
+  toc?.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest('a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(decodeURIComponent(link.getAttribute('href')!.slice(1)));
+    if (!target) return;
+    e.preventDefault();
+    toc.open = false;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+
   const bar = document.getElementById('progress');
   const article = document.getElementById('article');
 
