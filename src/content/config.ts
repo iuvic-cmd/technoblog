@@ -6,7 +6,12 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    pubDate: z.coerce.date(),
+    // Если дата не указана или не распознаётся, статья всё равно собирается, а в карточке будет «Без даты»
+    pubDate: z.preprocess((value) => {
+      if (value === undefined || value === null || value === '') return undefined;
+      const date = new Date(value as string | number | Date);
+      return Number.isNaN(date.valueOf()) ? undefined : date;
+    }, z.date().optional()),
     author: z.string(),
     tags: z.array(z.string()),
     cover: z.string().optional(),
