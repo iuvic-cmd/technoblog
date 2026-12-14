@@ -4,6 +4,7 @@ description: "Зачем нужен открытый блог, где кажда
 pubDate: 2026-12-13
 author: "iuvic-cmd"
 tags: ["сообщество", "open-source"]
+image: "images/hello-world.webp"
 ---
 
 Это первый пост открытого блога. Здесь любой может поделиться опытом: достаточно Markdown-файла и pull request.
