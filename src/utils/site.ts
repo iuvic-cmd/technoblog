@@ -15,5 +15,15 @@ export const asset = (path: string) => (/^https?:\/\//.test(path) ? path : url(p
 export const readingTime = (body = '') =>
   Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / 200));
 
-export const formatDate = (date: Date) =>
-  date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const SITE_NAME = 'TechnoBlog';
+export const ABOUT_URL_PATH = 'about';
+export const CONTRIBUTE_URL_PATH = 'contribute';
+
+/** Дата для сортировки: статьи без даты уходят в конец */
+export const dateValue = (date?: Date) => date?.valueOf() ?? 0;
+
+/** Читаемая дата или «Без даты», если дата не указана или не распознана */
+export const formatDate = (date?: Date) =>
+  date && !Number.isNaN(date.valueOf())
+    ? date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : 'Без даты';
