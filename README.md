@@ -24,9 +24,9 @@
 
 🌐 **Живой сайт:** https://iuvic-cmd.github.io/technoblog/
 
-![Скриншот сайта](docs/screenshot.svg)
-
-*(заглушка: замените `docs/screenshot.svg` на настоящий скриншот)*
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="Скриншот сайта: главная страница и блок «Как это работает»" width="560">
+</p>
 
 ## 🚀 Быстрый старт
 
