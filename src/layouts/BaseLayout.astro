@@ -29,7 +29,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={url('favicon-48.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('favicon-192.png')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="alternate" type="application/rss+xml" title="TechnoBlog — RSS" href={url('rss.xml')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
