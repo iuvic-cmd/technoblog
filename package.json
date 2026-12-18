@@ -1,7 +1,7 @@
 {
   "name": "technoblog",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "engines": { "node": ">=20.3.0" },
